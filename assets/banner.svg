@@ -1,55 +1,96 @@
-<svg width="1000" height="280" viewBox="0 0 1000 280" xmlns="http://www.w3.org/2000/svg">
+<svg width="1000" height="340" viewBox="0 0 1000 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hithaishi - Software Developer" xmlns:c2pa="http://c2pa.org/manifest">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b1020"/>
-      <stop offset="1" stop-color="#1b1446"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#22d3ee"/>
-      <stop offset="0.5" stop-color="#a78bfa"/>
-      <stop offset="1" stop-color="#f472b6"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="reveal">
-      <rect x="0" y="0" width="0" height="280">
-        <animate attributeName="width" from="0" to="1000" dur="1.6s" fill="freeze" begin="0.3s"/>
-      </rect>
-    </clipPath>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ffffff" fill-opacity="0.08"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1000" height="340" rx="20"/></clipPath>
+    <clipPath id="l1"><rect x="612" y="96"  width="0" height="24"><animate attributeName="width" from="0" to="340" dur="0.7s" begin="1.2s" fill="freeze"/></rect></clipPath>
+    <clipPath id="l2"><rect x="612" y="120" width="0" height="24"><animate attributeName="width" from="0" to="340" dur="0.7s" begin="1.9s" fill="freeze"/></rect></clipPath>
+    <clipPath id="l3"><rect x="612" y="144" width="0" height="24"><animate attributeName="width" from="0" to="340" dur="0.7s" begin="2.6s" fill="freeze"/></rect></clipPath>
+    <clipPath id="l4"><rect x="612" y="168" width="0" height="24"><animate attributeName="width" from="0" to="340" dur="0.7s" begin="3.3s" fill="freeze"/></rect></clipPath>
+    <clipPath id="l5"><rect x="612" y="192" width="0" height="24"><animate attributeName="width" from="0" to="340" dur="0.7s" begin="4.0s" fill="freeze"/></rect></clipPath>
+    <clipPath id="l6"><rect x="612" y="216" width="0" height="24"><animate attributeName="width" from="0" to="340" dur="0.7s" begin="4.7s" fill="freeze"/></rect></clipPath>
+    <clipPath id="l7"><rect x="612" y="240" width="0" height="24"><animate attributeName="width" from="0" to="340" dur="0.7s" begin="5.4s" fill="freeze"/></rect></clipPath>
     <style>
-      .code { font-family: 'Fira Code', Consolas, monospace; fill: #a78bfa; opacity: .35; font-size: 28px; }
-      .name { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 800; font-size: 76px; }
-      .role { font-family: 'Fira Code', Consolas, monospace; font-size: 22px; fill: #94a3b8; }
-      .float1 { animation: f 6s ease-in-out infinite; }
-      .float2 { animation: f 8s ease-in-out infinite reverse; }
-      .float3 { animation: f 7s ease-in-out infinite 1s; }
-      @keyframes f { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
-      .cursor { animation: b 1s steps(1) infinite; }
-      @keyframes b { 50% { opacity: 0; } }
+      .mono { font-family: 'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace; }
+      .name { font-family: 'Arial Black','Segoe UI Black','Helvetica Neue',Impact,sans-serif; font-weight: 900; font-size: 76px; letter-spacing: -1px; }
+      .pop  { animation: pop 0.9s cubic-bezier(.2,1.4,.4,1) 0.2s both; }
+      .ext  { animation: ext 0.9s cubic-bezier(.2,1.4,.4,1) 0.2s both; }
+      @keyframes pop { from { transform: translateY(-40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+      @keyframes ext { from { transform: translate(-40px,-40px); opacity: 0; } to { transform: translate(7px,7px); opacity: 1; } }
+      .float1 { animation: fl 6s ease-in-out infinite; }
+      .float2 { animation: fl 8s ease-in-out infinite reverse; }
+      @keyframes fl { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+      .blink { animation: bl 1s steps(1) infinite; }
+      @keyframes bl { 50% { opacity: 0; } }
+      .pulse { animation: pu 2s ease-in-out infinite; }
+      @keyframes pu { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
     </style>
   </defs>
 
-  <rect width="1000" height="280" rx="24" fill="url(#bg)"/>
-  <circle cx="820" cy="90" r="220" fill="url(#glow)"/>
+  <!-- background -->
+  <rect width="1000" height="340" rx="20" fill="#14122e"/>
+  <rect width="1000" height="340" rx="20" fill="url(#dots)"/>
 
-  <!-- floating code glyphs -->
-  <text class="code float1" x="70"  y="60">&lt;/&gt;</text>
-  <text class="code float2" x="880" y="70">{ }</text>
-  <text class="code float3" x="800" y="230">=&gt;</text>
-  <text class="code float2" x="120" y="262">npm</text>
-  <text class="code float1" x="560" y="40">( )</text>
-
-  <!-- name with reveal animation -->
-  <g clip-path="url(#reveal)">
-    <text class="name" x="80" y="140" fill="url(#accent)">Hithaishi</text>
-    <text class="role" x="84" y="190">Software Developer · Building real-world apps</text>
+  <!-- floating glyphs -->
+  <g clip-path="url(#frame)" class="mono" font-size="30" font-weight="700">
+    <text class="float1" x="40"  y="52"  fill="#9d8cff" fill-opacity="0.35">&lt;/&gt;</text>
+    <text class="float2" x="520" y="56"  fill="#ffd166" fill-opacity="0.35">{ }</text>
+    <text class="float1" x="500" y="318" fill="#ff5d73" fill-opacity="0.35">=&gt;</text>
   </g>
-  <rect class="cursor" x="84" y="205" width="14" height="4" rx="2" fill="#22d3ee"/>
 
-  <!-- animated accent line -->
-  <rect x="80" y="236" width="840" height="3" rx="2" fill="url(#accent)" opacity="0.8">
-    <animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite"/>
+  <!-- name: extruded block type -->
+  <text class="name ext" x="56" y="146" fill="#ff5d73">Hithaishi</text>
+  <text class="name pop"  x="56" y="146" fill="#fff4e0">Hithaishi</text>
+
+  <!-- rotating role line -->
+  <g class="mono" font-size="21" fill="#ffd166">
+    <text x="58" y="196" opacity="0">&gt; Software Developer_
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.03;0.30;0.33;1" dur="9s" begin="1s" repeatCount="indefinite"/></text>
+    <text x="58" y="196" opacity="0">&gt; Building real-world apps_
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.03;0.30;0.33;1" dur="9s" begin="4s" repeatCount="indefinite"/></text>
+    <text x="58" y="196" opacity="0">&gt; Experimenting with new tools_
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.03;0.30;0.33;1" dur="9s" begin="7s" repeatCount="indefinite"/></text>
+  </g>
+
+  <!-- stack chips -->
+  <g class="mono" font-size="14" fill="#fff4e0" text-anchor="middle">
+    <rect x="58"  y="226" width="72" height="32" rx="8" fill="#1d1b3f" stroke="#9d8cff"/><text x="94"  y="247">React</text>
+    <rect x="140" y="226" width="88" height="32" rx="8" fill="#1d1b3f" stroke="#9d8cff"/><text x="184" y="247">Node.js</text>
+    <rect x="238" y="226" width="88" height="32" rx="8" fill="#1d1b3f" stroke="#9d8cff"/><text x="282" y="247">Express</text>
+    <rect x="336" y="226" width="88" height="32" rx="8" fill="#1d1b3f" stroke="#9d8cff"/><text x="380" y="247">MongoDB</text>
+    <rect x="434" y="226" width="78" height="32" rx="8" fill="#1d1b3f" stroke="#9d8cff"/><text x="473" y="247">Python</text>
+  </g>
+
+  <!-- status -->
+  <circle class="pulse" cx="66" cy="296" r="6" fill="#06d6a0"/>
+  <text class="mono" x="82" y="301" font-size="14" fill="#8f8cb8">open to collaborations and new ideas</text>
+
+  <!-- code editor window -->
+  <rect x="596" y="44" width="364" height="252" rx="14" fill="#1d1b3f" stroke="#3a3768" stroke-width="1.5"/>
+  <path d="M596 58a14 14 0 0 1 14-14h336a14 14 0 0 1 14 14v26H596z" fill="#252350"/>
+  <circle cx="620" cy="64" r="6" fill="#ff5d73"/>
+  <circle cx="640" cy="64" r="6" fill="#ffd166"/>
+  <circle cx="660" cy="64" r="6" fill="#06d6a0"/>
+  <text class="mono" x="690" y="69" font-size="13" fill="#8f8cb8">about.js</text>
+
+  <g class="mono" font-size="15" fill="#cfcdea">
+    <g clip-path="url(#l1)"><text x="612" y="113"><tspan fill="#ff5d73">const</tspan> dev = {</text></g>
+    <g clip-path="url(#l2)"><text x="612" y="137">  <tspan fill="#9d8cff">name</tspan>: <tspan fill="#ffd166">"Hithaishi"</tspan>,</text></g>
+    <g clip-path="url(#l3)"><text x="612" y="161">  <tspan fill="#9d8cff">role</tspan>: <tspan fill="#ffd166">"Developer"</tspan>,</text></g>
+    <g clip-path="url(#l4)"><text x="612" y="185">  <tspan fill="#9d8cff">loves</tspan>: [<tspan fill="#ffd166">"APIs"</tspan>, <tspan fill="#ffd166">"UI"</tspan>],</text></g>
+    <g clip-path="url(#l5)"><text x="612" y="209">  <tspan fill="#9d8cff">status</tspan>: <tspan fill="#ffd166">"shipping"</tspan>,</text></g>
+    <g clip-path="url(#l6)"><text x="612" y="233">};</text></g>
+    <g clip-path="url(#l7)"><text x="612" y="257">dev.<tspan fill="#06d6a0">build</tspan>();</text></g>
+  </g>
+  <rect class="blink" x="716" y="244" width="9" height="16" fill="#ffd166"/>
+
+  <!-- light running around the border -->
+  <rect x="2" y="2" width="996" height="336" rx="19" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-dasharray="140 2540" stroke-dashoffset="0">
+    <animate attributeName="stroke-dashoffset" from="0" to="-2680" dur="7s" repeatCount="indefinite"/>
   </rect>
-</svg>
+  <rect x="2" y="2" width="996" height="336" rx="19" fill="none" stroke="#ff5d73" stroke-width="3" stroke-linecap="round" stroke-dasharray="140 2540" stroke-dashoffset="-1340">
+    <animate attributeName="stroke-dashoffset" from="-1340" to="-4020" dur="7s" repeatCount="indefinite"/>
+  </rect>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplOWRiMzIxNS0zY2ZmLTQxNWYtYTNhNy0zMzllMjUxZTc0Y2MAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaI7JJF1uIN0jj1LnodWIDuwAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5MTliMTZjZi1jMmI1LTQyYTktYWU0Mi1kY2M4Yjc1YjAxMTlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoc1j48EWZ5wJobAOTJrPLSQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgglGLWNJGFhImc70ntlyYdQ+rd+zxPu9lIdldKjUFEXMWkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaAo/mW4cunlEIMimldCpKaIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIIJLck4UzxKXbTbGrqpWpX+cLjWbPaV+MKYDvc1UUYEKZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRyPZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmU5ZGIzMjE1LTNjZmYtNDE1Zi1hM2E3LTMzOWUyNTFlNzRjYy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjU4MTcxYzIwLTAxZjMtNGI0Mi1hMWNmLTVmNzhhZWEzM2Q4ZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCUYtY0kYWEiZzvSe2XJh1D6t37PE+72Uh2V0qNQURcxaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggGxxnilCY25arr33sPngJ6B7rEZTztgMsoznQwITks8eiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg1rmB4it1KcT3+D4zXX8UQCI+EMGTRQ9FsKEt1xsvXYx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMFeDanrvQUo9nbo0HpZv28boOuJMRo/EEV07Mwr+Mrj/KuPo3xwpYCoFq/SWy1waq8tD2lSYwZW7EVC5XxEsvY=</c2pa:manifest></metadata></svg>
