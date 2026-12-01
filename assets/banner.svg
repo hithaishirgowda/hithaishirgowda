@@ -38,7 +38,7 @@
   <text class="code float1" x="70"  y="60">&lt;/&gt;</text>
   <text class="code float2" x="880" y="70">{ }</text>
   <text class="code float3" x="800" y="230">=&gt;</text>
-  <text class="code float2" x="120" y="240">npm</text>
+<text class="code float2" x="120" y="262">npm</text>
   <text class="code float1" x="560" y="40">( )</text>
 
   <!-- name with reveal animation -->
