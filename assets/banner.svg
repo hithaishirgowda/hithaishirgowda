@@ -1,0 +1,55 @@
+<svg width="1000" height="280" viewBox="0 0 1000 280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#1b1446"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.5" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#f472b6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="reveal">
+      <rect x="0" y="0" width="0" height="280">
+        <animate attributeName="width" from="0" to="1000" dur="1.6s" fill="freeze" begin="0.3s"/>
+      </rect>
+    </clipPath>
+    <style>
+      .code { font-family: 'Fira Code', Consolas, monospace; fill: #a78bfa; opacity: .35; font-size: 28px; }
+      .name { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 800; font-size: 76px; }
+      .role { font-family: 'Fira Code', Consolas, monospace; font-size: 22px; fill: #94a3b8; }
+      .float1 { animation: f 6s ease-in-out infinite; }
+      .float2 { animation: f 8s ease-in-out infinite reverse; }
+      .float3 { animation: f 7s ease-in-out infinite 1s; }
+      @keyframes f { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+      .cursor { animation: b 1s steps(1) infinite; }
+      @keyframes b { 50% { opacity: 0; } }
+    </style>
+  </defs>
+
+  <rect width="1000" height="280" rx="24" fill="url(#bg)"/>
+  <circle cx="820" cy="90" r="220" fill="url(#glow)"/>
+
+  <!-- floating code glyphs -->
+  <text class="code float1" x="70"  y="60">&lt;/&gt;</text>
+  <text class="code float2" x="880" y="70">{ }</text>
+  <text class="code float3" x="800" y="230">=&gt;</text>
+  <text class="code float2" x="120" y="240">npm</text>
+  <text class="code float1" x="560" y="40">( )</text>
+
+  <!-- name with reveal animation -->
+  <g clip-path="url(#reveal)">
+    <text class="name" x="80" y="140" fill="url(#accent)">Hithaishi</text>
+    <text class="role" x="84" y="190">Software Developer · Building real-world apps</text>
+  </g>
+  <rect class="cursor" x="84" y="205" width="14" height="4" rx="2" fill="#22d3ee"/>
+
+  <!-- animated accent line -->
+  <rect x="80" y="236" width="840" height="3" rx="2" fill="url(#accent)" opacity="0.8">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite"/>
+  </rect>
+</svg>
