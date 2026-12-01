@@ -65,7 +65,7 @@
 
   <!-- status -->
   <circle class="pulse" cx="66" cy="296" r="6" fill="#06d6a0"/>
-  <text class="mono" x="82" y="301" font-size="14" fill="#8f8cb8">open to collaborations and new ideas</text>
+  <!-- <text class="mono" x="82" y="301" font-size="14" fill="#8f8cb8">open to collaborations and new ideas</text> -->
 
   <!-- code editor window -->
   <rect x="596" y="44" width="364" height="252" rx="14" fill="#1d1b3f" stroke="#3a3768" stroke-width="1.5"/>
