@@ -26,7 +26,6 @@ const hithaishi = {
   currentlyLearning: "add what you're exploring",
   currentlyBuilding: "add your current project",
   funFact: "I debug best after a walk ☕",
-  openTo: ["Collaborations", "Open source", "Cool ideas"],
 };
 ```
 
